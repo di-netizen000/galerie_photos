@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galerie cosmique interactive</title>
+  <style>
+    body { margin: 0; font-family: "Trebuchet MS", Verdana, sans-serif; background: #0b0a1f; color: #f1efff; }
+    header, main { max-width: 920px; margin: 0 auto; padding: 1rem 1.5rem; }
+    h1 { font-size: 2.2rem; margin-bottom: 0.25rem; color: #ffd166; }
+    h2 { font-size: 1.25rem; color: #9fd8ff; }
+    #image {
+      min-height: 340px; display: flex; align-items: flex-end; justify-content: center;
+      background-color: #17153a; background-size: cover; background-position: center;
+      border-radius: 10px; margin-bottom: 1.5rem; border: 2px solid #3a3680;
+    }
+    #image p { margin: 0; padding: 0.75rem 1rem; width: 100%; text-align: center; background: rgba(0,0,0,0.8); border-radius: 0 0 8px 8px; }
+    .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+    figure { margin: 0; }
+    figure img { width: 100%; height: 160px; object-fit: cover; display: block; border-radius: 8px; border: 3px solid transparent; }
+    figure img:hover, figure img:focus { border-color: #ffd166; outline: 3px solid #ffffff; outline-offset: 2px; }
+    figcaption { font-size: 0.95rem; margin-top: 0.4rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Galerie cosmique</h1>
+    <p>Survolez une image avec la souris, ou naviguez avec la touche Tab, pour l'afficher en grand.</p>
+  </header>
+
+  <main>
+    <h2>Aperçu</h2>
+    <div id="image" aria-live="polite">
+      <p id="legende">Survolez ou sélectionnez une image ci-dessous pour l'afficher ici.</p>
+    </div>
+
+    <h2>Les images</h2>
+    <div class="galerie">
+      <figure>
+        <img src="espace1.svg" alt="Nébuleuse rose et bleue parsemée d'étoiles dans l'espace"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Nébuleuse</figcaption>
+      </figure>
+      <figure>
+        <img src="espace2.svg" alt="Planète orange entourée d'un anneau doré sur fond de ciel étoilé"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Planète à anneaux</figcaption>
+      </figure>
+      <figure>
+        <img src="espace3.svg" alt="Pleine lune au-dessus de montagnes sombres sous un ciel étoilé"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Nuit de pleine lune</figcaption>
+      </figure>
+      <figure>
+        <img src="espace4.svg" alt="Aurore boréale verte et violette au-dessus de montagnes noires"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Aurore boréale</figcaption>
+      </figure>
+      <figure>
+        <img src="espace5.svg" alt="Soleil rose et jaune au-dessus d'une grille néon dans un style rétro synthwave"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Coucher de soleil néon</figcaption>
+      </figure>
+      <figure>
+        <img src="espace6.svg" alt="Galaxie spirale lumineuse avec un noyau doré au centre"
+             onmouseover="upDate(this)" onmouseleave="unDo()" onfocus="upDate(this)" onblur="unDo()">
+        <figcaption>Galaxie spirale</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <script>
+    var texteParDefaut = "Survolez ou sélectionnez une image ci-dessous pour l'afficher ici.";
+
+    function upDate(previewPic) {
+      console.log("upDate appelé pour : " + previewPic.alt);
+      document.getElementById("image").style.backgroundImage = "url('" + previewPic.src + "')";
+      document.getElementById("legende").textContent = previewPic.alt;
+    }
+
+    function unDo() {
+      console.log("unDo appelé");
+      document.getElementById("image").style.backgroundImage = "none";
+      document.getElementById("legende").textContent = texteParDefaut;
+    }
+
+    function addTabFocus() {
+      console.log("Le chargement de la page a déclenché addTabFocus()");
+      var images = document.querySelectorAll("figure img");
+      for (var i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+    }
+
+    window.onload = addTabFocus;
+  </script>
+</body>
+</html>
